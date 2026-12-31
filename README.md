@@ -14,7 +14,9 @@ A prototype web app in the format of Scroll the Bible, applied to Russian small-
 
 ## Features
 
-- First-run disclaimer; feed with swipe/snap cards, card-type badges (Rule / Actions / Template / Penalty), "Done" button, bookmarks.
+- Two-step onboarding: disclaimer + choice of tax regime (УСН, patent, NPD, ОСНО, АвтоУСН) — cards and deadlines relevant to it are highlighted.
+- Feed: one question per card + one-line answer (serif typography, dark/gold theme), swipe/snap, card-type badges, "Read" button, bookmarks.
+- Deadlines screen for 2027: dates with countdown (УСН declaration and advances, ЕФС-1, 3-НДФЛ, 1% contributions, fixed contributions), plus monthly 25th/28th ЕНП reminders.
 - Card detail: text, step checklist, template with copy button, "What it costs" block, source link and verification date.
 - Plan: 60-day grid, daily streak, counters.
 - Dark/light theme, font size toggle, keyboard navigation on desktop, bottom tabs.
