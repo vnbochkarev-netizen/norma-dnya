@@ -1,6 +1,6 @@
 // Service worker «Норма дня»: офлайн-кэш для статики.
 // При обновлении контента (data.js/index.html) поднять версию CACHE.
-const CACHE = 'norma-dnya-v1';
+const CACHE = 'norma-dnya-v2';
 const ASSETS = [
   './',
   './index.html',
