@@ -1,26 +1,29 @@
-# Norma Dnya (Норма дня) — daily law card feed for Russian sole proprietors
+# Norma Dnya (Норма дня) — what a Russian sole proprietor must do and by when
 
-A prototype web app in the format of Scroll the Bible, applied to Russian small-business law: a feed of 60 cards, one rule per swipe, tap for the full explanation, action steps, templates and penalties. Each card links to its official source (FNS, SFR, Roskomnadzor, ConsultantPlus) with a verification date.
+A web app (PWA) for Russian sole proprietors (ИП): it answers "what do I have to do now and by which date" for taxes and paperwork — deadlines built for your profile, a short explanation of each rule, action steps, templates and penalties. Built after an audit that said a card-feed format alone is not enough: the product now starts from the user's own obligations.
 
-> This is a plain-language summary of legal rules, **not legal advice**. Norms verified 31.12.2026.
+> Plain-language summary of legal rules, **not legal advice**. Norms verified 31.12.2026.
+
+Live: https://vnbochkarev-netizen.github.io/norma-dnya/
 
 ## Contents
 
 - `index.html` — the whole app (markup, styles, logic), no external libraries or network calls.
-- `data.js` — 60 cards of the 60-day plan (Russian), days 1–30 fundamentals and 31–60: НДФЛ, benefits, ГПХ, marking, inspections, ККТ, 2027 changes.
-- `manifest.json`, `sw.js`, icons — PWA: installable, works offline.
+- `data.js` — 60 cards (RU): question + one-line answer + full explanation, steps, templates, penalties, source link and verification date.
+- `manifest.json`, `sw.js`, icons — PWA: installable, offline (cache `norma-dnya-v4`).
 - `screens/` — mobile screenshots.
-- `README.ru.md` — detailed description in Russian.
+- `README.ru.md` — Russian description.
 
-## Features
+## Screens
 
-- Two-step onboarding: disclaimer + choice of tax regime (УСН, patent, NPD, ОСНО, АвтоУСН) — cards and deadlines relevant to it are highlighted.
-- Feed: one question per card + one-line answer (serif typography, dark/gold theme), swipe/snap, card-type badges, "Read" button, bookmarks.
-- Deadlines screen for 2027: dates with countdown (УСН declaration and advances, ЕФС-1, 3-НДФЛ, 1% contributions, fixed contributions), plus monthly 25th/28th ЕНП reminders.
-- Card detail: text, step checklist, template with copy button, "What it costs" block, source link and verification date.
-- Plan: 60-day grid, daily streak, counters.
-- Dark/light theme, font size toggle, keyboard navigation on desktop, bottom tabs.
-- Progress stored locally in `localStorage` (`norma-progress-v1`).
+1. **Сегодня (Today)** — profile line (regime, staff), the nearest obligation with a countdown, "Как выполнить" (opens the explanation + steps) and "В календарь" (.ics export), then the next obligations and monthly ЕНП reminders.
+2. **Лента (Feed)** — card feed: big question, one-line answer, tap for the explanation. For УСН "income" without staff the feed opens in pilot mode: 15 curated cards, toggle to all 60.
+3. **Сроки (Deadlines)** — full deadline list for the profile, 60-card progress grid, streak, bookmarks.
+4. **Ещё (More)** — profile editor (6 regimes × staff yes/no), disclaimer, sources, reset.
+
+## How deadlines are computed
+
+Rules live in `obligations()` in `index.html`: annual dates (declaration 25.04 shifted off weekends, advances 28.04 / 28.07 / 28.10, 1% contributions 01.07, fixed contributions 28.12, 3-НДФЛ 30.04, НДФЛ 15.07, ЕФС-1 25.01) filtered by the chosen regime and staff flag, plus monthly 25th / 28th ЕНП reminders. Every obligation opens its card; `.ics` export adds a one-day-before reminder.
 
 ## Run locally
 
@@ -30,11 +33,7 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8080
 ```
 
-## PWA notes
-
-The service worker caches the static assets (`norma-dnya-v1`). Bump `CACHE` in `sw.js` whenever `data.js` or `index.html` changes.
-
 ## Status
 
-Prototype: no backend, no auth, no payments — by design for the MVP.
-Next: Telegram channel funnel, more card packs (industry-specific), English version.
+Prototype: no backend, auth or payments. Content is a pilot: 15 cards scoped to УСН "income" without staff; the rest of the 60-card set is available but not yet reviewed by a practising tax specialist.
+Next: Telegram channel funnel with a paid pilot offer (490 ₽ test price), expert review of the 15 pilot cards.
